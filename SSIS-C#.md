@@ -17,6 +17,7 @@ Assignment:
 Return:
 
 `string AreaCode;
+
 AreaCode = Dts.Variables["User::CurrentAreaCode"].Value.ToString();`
 
 ***

@@ -16,9 +16,8 @@ Assignment:
 
 Return:
 
-`string AreaCode;`
-
-`AreaCode = Dts.Variables["User::CurrentAreaCode"].Value.ToString();`
+`string AreaCode;
+AreaCode = Dts.Variables["User::CurrentAreaCode"].Value.ToString();`
 
 ***
 # MessageBox

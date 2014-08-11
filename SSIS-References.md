@@ -1,0 +1,1 @@
+* [Map Query Parameters to Variables in an Execute SQL Task](http://msdn.microsoft.com/en-us/library/ms140355.aspx)

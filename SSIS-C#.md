@@ -1,6 +1,7 @@
 # Variable Assignment
 
 `string path = @"C:\mydir\";`
+
 `string result;`
 
 `result = path;`

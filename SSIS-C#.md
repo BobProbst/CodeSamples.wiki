@@ -12,12 +12,12 @@
 Assignment:
 
 `string AreaCode = "812";`
-
 `Dts.Variables["User::CurrentAreaCode"].Value.Equals(AreaCode);`
 
 Return:
 
 `string AreaCode;`
+
 `AreaCode = Dts.Variables["User::CurrentAreaCode"].Value.ToString();`
 
 ***

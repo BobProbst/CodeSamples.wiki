@@ -1,7 +1,7 @@
 # Contents:
-1. [Message Box](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#messagebox)
-1. [DTS Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
-1. [Variable Assignment](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#variable-assignment)
+* [DTS Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
+* [Message Box](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#messagebox)
+* [Variable Assignment](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#variable-assignment)
 
 ***
 

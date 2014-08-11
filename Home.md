@@ -3,5 +3,5 @@
 * [SQL Scripts](https://github.com/BobProbst/CodeSamples/wiki/SQL-Scripts)
 
 
-Pages are edited in Markdown:  
+Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

@@ -31,3 +31,15 @@ Used to show variable values:
     MessageBox.Show("Hello World!");
 
 ***
+# Arrays
+
+    //declare a new string array and assign its elements
+    string[] delimiter = new string[] { "," };
+
+    //declare a new array var and populate it from a delimited source
+    string[] IndianaFiles = 
+        Dts.Variables["User::IN_DNC_Filename"].Value.ToString().
+            Split(delimiter, StringSplitOptions.RemoveEmptyEntries);
+    
+    //Determine if the value in var Filename exists in the IndianaFiles array
+    Array.Exists(IndianaFiles, element => element.Equals(Filename.ToUpper()))

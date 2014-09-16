@@ -13,7 +13,7 @@ Reference: http://askubuntu.com/questions/138487/how-to-keep-apache-and-mysql-fr
 
 ####MySQL
     sudo nano /etc/init/mysql.conf
-Comment out (using a hash sign) the start on section - and this section only! If it spans multiple lines, add a hash sign to each line.
+Comment out (using a hash sign) the "start on" section - and this section only! If it spans multiple lines, add a hash sign to each line.
 
 ####Apache
 `sudo update-rc.d -f apache2 disable`<br/>

@@ -16,9 +16,9 @@ Reference: http://askubuntu.com/questions/138487/how-to-keep-apache-and-mysql-fr
 Comment out (using a hash sign) the start on section - and this section only! If it spans multiple lines, add a hash sign to each line.
 
 ####Apache
-    sudo update-rc.d -f apache2 disable
+`sudo update-rc.d -f apache2 disable`<br/>
 or<br/>
-    sudo update-rc.d -f apache2 remove
+`sudo update-rc.d -f apache2 remove`
 
-To restore it to running on startup:
-    sudo update-rc.d apache2 defaults
+To restore it to running on startup:<br/>
+`sudo update-rc.d apache2 defaults`

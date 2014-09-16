@@ -17,7 +17,7 @@ Comment out (using a hash sign) the start on section - and this section only! If
 
 ####Apache
     sudo update-rc.d -f apache2 disable
-or
+or<br/>
     sudo update-rc.d -f apache2 remove
 
 To restore it to running on startup:

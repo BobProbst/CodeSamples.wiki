@@ -1,7 +1,7 @@
 #Apache Processes
-    Restart Apache: `sudo apache2ctl restart`
-    Stop Apache: `sudo apache2ctl stop`
-    Start Apache: `sudo apache2ctl start`
+Restart Apache: `sudo apache2ctl restart`<br/>
+Stop Apache: `sudo apache2ctl stop`
+Start Apache: `sudo apache2ctl start`
 ***
 #MySql Processes
 Restart MySql: `sudo restart mysql`

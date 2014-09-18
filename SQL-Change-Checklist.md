@@ -1,5 +1,3 @@
-<p style="font-size:10px;">
-
 1.	Deployment date and time preferred
 
 2.	Track-It Work Order Number<br/>
@@ -31,4 +29,3 @@ None or I will set Agent Job up manually
 
 11.	Your contact information in case there are issues during deployment<br/>
 812-266-0262
-</p>

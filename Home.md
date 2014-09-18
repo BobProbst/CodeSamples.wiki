@@ -4,6 +4,7 @@
 * [Agent Jobs](https://github.com/BobProbst/CodeSamples/wiki/Agent-Jobs)
 * [Miscellaneous](https://github.com/BobProbst/CodeSamples/wiki/Miscellaneous)
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)
+* [SQL Change Checklist](https://github.com/BobProbst/CodeSamples/wiki/SQL-Change-Checklist)
 
 Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

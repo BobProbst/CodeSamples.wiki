@@ -7,7 +7,7 @@ NA
 TFS XXXX
 
 4.	Location of scripts in TFS<br/>
-Linked to TFS XXXX
+Linked to parent change request (TFS XXXX)
 
 5.	Other deployments dependencies including reporting, application and web components<br/>
 None

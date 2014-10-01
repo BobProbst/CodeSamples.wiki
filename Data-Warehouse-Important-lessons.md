@@ -1,13 +1,13 @@
-Non-clustered index on surrogate key
+Non-clustered index on surrogate key<br/>
 clustered (non-unique??) index on business key for faster lookups
 
-Columnstore indexes in 2012
+Columnstore indexes in 2012<br/>
 row level partitioning
 
-Flow Control:
-Containers
-Transaction levels
-Checkpoints to restart
+Flow Control:<br/>
+Containers<br/>
+Transaction levels<br/>
+Checkpoints to restart<br/>
 
 Debugging:
 Event Handlers/Viewers

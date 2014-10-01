@@ -9,10 +9,12 @@ Containers<br/>
 Transaction levels<br/>
 Checkpoints to restart<br/>
 
-Debugging:
-Event Handlers/Viewers
-Logging
-Break points/data viewers
+Debugging:<br/>
+Event Handlers/Viewers<br/>
+Logging<br/>
+Break points/data viewers<br/>
 
-SQL Change Data Capture!
+SQL Change Data Capture!<br/>
 exec sys.sp_cdc_enable_db
+
+New Cached Transformation task can be used to speed up  blocking transformations

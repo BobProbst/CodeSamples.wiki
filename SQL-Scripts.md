@@ -37,3 +37,16 @@ Run in batches:  First drop all constraints, then truncate all, then add all con
     DELETE FROM CTE Where RowNumber > 1
     
     SELECT * FROM CTE Where RowNumber > 1
+
+# Fixing Orphaned SQL Users
+
+http://msdn.microsoft.com/en-us/library/ms175475.aspx
+
+    --use this to identify orphans
+    EXEC sp_change_users_login @Action='Report';
+    
+    --use this to correct them
+    EXEC sp_change_users_login 
+        @Action='update_one', 
+        @UserNamePattern='LifeLockWeb', 
+        @LoginName='LifeLockWeb';

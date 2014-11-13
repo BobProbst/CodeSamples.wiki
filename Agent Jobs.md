@@ -1,10 +1,16 @@
 # Sending Error Emails
-
+        DECLARE @servername varchar(100)
+        select @servername = @@SERVERNAME
+        
+        DECLARE @AgentJobName varchar(200) = 'YourAgentJobNameHere'
+        
 	DECLARE @EmailRecipients varchar(255) = 'bob.probst@bankatfirst.com'
-	DECLARE @vcSubject varchar(255) = 'Agent Job "???" Failed'
-	DECLARE @vcMessage varchar(255) = 'Job is running on server ???.  Please debug and rerun. '+
+        
+	DECLARE @vcSubject varchar(255) = 'Agent Job "'+@AgentJobName +'" Failed'
+        
+	DECLARE @vcMessage varchar(255) = 'Job is running on server '+@servername+'.  Please debug and rerun. '+
 		'Process originally created by Bob Probst.'
-
+        
 	EXEC msdb.dbo.sp_send_dbmail
 		@profile_name = 'dbmail',
 		@recipients = @EmailRecipients,

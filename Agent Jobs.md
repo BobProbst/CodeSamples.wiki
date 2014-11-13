@@ -1,8 +1,8 @@
 # Sending Error Emails
-        DECLARE @servername varchar(100)
-        select @servername = @@SERVERNAME
+	DECLARE @servername varchar(100)
+	select @servername = @@SERVERNAME
         
-        DECLARE @AgentJobName varchar(200) = 'YourAgentJobNameHere'
+	DECLARE @AgentJobName varchar(200) = 'YourAgentJobNameHere'
         
 	DECLARE @EmailRecipients varchar(255) = 'bob.probst@bankatfirst.com'
         

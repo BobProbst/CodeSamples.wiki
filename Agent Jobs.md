@@ -6,7 +6,7 @@
         
 	DECLARE @EmailRecipients varchar(255) = 'bob.probst@bankatfirst.com'
         
-	DECLARE @vcSubject varchar(255) = 'Agent Job "'+@AgentJobName +'" Failed'
+	DECLARE @vcSubject varchar(255) = 'Agent Job Failure:  '+@AgentJobName
         
 	DECLARE @vcMessage varchar(255) = 'Job is running on server '+@servername+'.  Please debug and rerun. '+
 		'Process originally created by Bob Probst.'
@@ -15,4 +15,5 @@
 		@profile_name = 'dbmail',
 		@recipients = @EmailRecipients,
 		@subject = @vcSubject,
-		@Body =@vcMessage
+		@Body =@vcMessage,
+		@importance = 'High'

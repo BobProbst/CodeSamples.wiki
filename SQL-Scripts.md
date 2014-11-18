@@ -50,3 +50,23 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
         @Action='update_one', 
         @UserNamePattern='LifeLockWeb', 
         @LoginName='LifeLockWeb';
+
+# List all Synonyms in a Database
+
+    create view [dbo].[vw_LIST_SYNONYMS]
+    AS 
+	SELECT
+		synonym_schema = c.name,
+		synonym_name = s.name, 
+		server_name= COALESCE(PARSENAME(s.base_object_name,4),@@servername), 
+		database_name=COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID())), 
+		schema__name=COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID())), 
+		object__name=PARSENAME(s.base_object_name,1),
+		drop_statement = 'drop synonym '+ c.name+'.'+s.name+';',
+		create_statement = 'create synonym '+ c.name+'.'+s.name+ ' for '+
+					COALESCE(PARSENAME(s.base_object_name,4),@@servername)+'.'+
+					COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID()))+'.'+
+					COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID()))+'.'+
+					PARSENAME(s.base_object_name,1)+';'
+	FROM sys.synonyms s
+	INNER JOIN sys.schemas c ON s.schema_id=c.schema_id

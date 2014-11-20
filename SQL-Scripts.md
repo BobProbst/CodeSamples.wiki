@@ -117,3 +117,5 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 			ON [sJOBSCH].[schedule_id] = [sSCH].[schedule_id]
 	WHERE [sJOB].[name] IN ('JHA - Dependent Job Control' )     
 	ORDER BY [JobName],[JobStepNo]
+
+more great Agent Job scripts here:  http://www.mssqltips.com/sqlservertip/2561/querying-sql-server-agent-job-information/

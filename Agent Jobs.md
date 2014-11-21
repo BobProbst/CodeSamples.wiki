@@ -19,7 +19,7 @@
 		@Body =@vcMessage,
 		@importance = 'High'
 
-#List All Agent Jobs, Steps & Commands
+#List All Agent Jobs & Steps with Details
 	SELECT 
 		[sJOB].[name] AS [JobName]
 		, [sJSTP].[step_id] AS [JobStepNo]

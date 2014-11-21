@@ -66,6 +66,10 @@
 			WHEN [sSCH].[schedule_uid] IS NULL THEN 'No'
 			ELSE 'Yes'
 		  END AS [IsScheduled]
+		, CASE [sSCH].enabled 
+		      WHEN 1 THEN 'Yes'
+		      WHEN 0 THEN 'No'
+		  END AS [IsScheduleEnabled] 
 		, [sJOB].[job_id] AS [JobID]
 		, [sDBP].[name] AS [JobOwner]
 		, [sCAT].[name] AS [JobCategory]

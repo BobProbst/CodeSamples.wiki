@@ -71,3 +71,15 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 	FROM sys.synonyms s
 	INNER JOIN sys.schemas c ON s.schema_id=c.schema_id
 
+# Query Table Definitions
+
+	SELECT SCHEMANAME = s.name,
+		tablename = t.name,
+		column_name = c.name,
+		type = y.name,
+		c.max_length
+	INTO dbo.JHA_Archive_Table_Definitions	
+	FROM JHA_Archive.sys.tables t
+	INNER JOIN JHA_Archive.sys.schemas s ON (t.schema_id=s.schema_id)
+	INNER JOIN JHA_Archive.sys.columns c ON (c.object_id = t.object_id)
+	INNER JOIN JHA_Archive.sys.types y ON (c.system_type_id = y.system_type_id)

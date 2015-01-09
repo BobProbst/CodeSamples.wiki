@@ -77,8 +77,8 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 		tablename = t.name,
 		column_name = c.name,
 		type = y.name,
-		c.max_length
-	INTO dbo.JHA_Archive_Table_Definitions	
+	        precision = ISNULL(CAST(NULLIF(c.precision,0) AS INT), c.max_length),
+	        c.scale
 	FROM JHA_Archive.sys.tables t
 	INNER JOIN JHA_Archive.sys.schemas s ON (t.schema_id=s.schema_id)
 	INNER JOIN JHA_Archive.sys.columns c ON (c.object_id = t.object_id)

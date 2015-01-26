@@ -1,4 +1,5 @@
 Recursively search a directory for in-file text and output results to file.
+
     C:\Users\rprobst>powershell
     Windows PowerShell
     Copyright (C) 2013 Microsoft Corporation. All rights reserved.

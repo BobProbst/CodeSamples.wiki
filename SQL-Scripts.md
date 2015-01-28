@@ -56,12 +56,12 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
     create view [dbo].[vw_LIST_SYNONYMS]
     AS 
 	SELECT
-		synonym_schema = QUOTENAME (c.name),
-		synonym_name = QUOTENAME (s.name), 
-		server_name= QUOTENAME (COALESCE(PARSENAME(s.base_object_name,4),@@servername)), 
-		database_name=QUOTENAME (COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID()))), 
+		synonym_schema = c.name,
+		synonym_name = s.name, 
+		server_name= COALESCE(PARSENAME(s.base_object_name,4),@@servername), 
+		database_name=COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID())), 
 		schema__name=COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID())), 
-		object__name=QUOTENAME (PARSENAME(s.base_object_name,1)),
+		object__name=PARSENAME(s.base_object_name,1),
 		drop_statement = 'drop synonym '+ QUOTENAME (c.name)+'.'+QUOTENAME (s.name)+';',
 		create_statement = 'create synonym '+ QUOTENAME (c.name)+'.'+QUOTENAME (s.name)+ ' for '+
 					QUOTENAME (COALESCE(PARSENAME(s.base_object_name,4),@@servername))+'.'+

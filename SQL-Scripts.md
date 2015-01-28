@@ -3,12 +3,12 @@
 Run in batches:  First drop all constraints, then truncate all, then add all constraints back 
 
     SELECT 
-    drop_constraints = 'ALTER TABLE '+s.name+'.'+t.name+' DROP CONSTRAINT '+f.name+';',
-    truncate_tables = 'TRUNCATE TABLE '+s.name+'.'+t.name+';',
-    add_constraints = 'ALTER TABLE '+s.name+'.'+t.name+' WITH CHECK '+ 
-    		'ADD CONSTRAINT '+f.name+ 
-    		' FOREIGN KEY( '+c.name+')'+
-    		' REFERENCES '+rs.name+'.'+rt.name+' ('+rc.name+');'
+    drop_constraints = 'ALTER TABLE '+QUOTENAME (s.name)+'.'+QUOTENAME (t.name)+' DROP CONSTRAINT '+QUOTENAME (f.name)+';',
+    truncate_tables = 'TRUNCATE TABLE '+QUOTENAME (s.name)+'.'+QUOTENAME (t.name)+';',
+    add_constraints = 'ALTER TABLE '+QUOTENAME (s.name)+'.'+QUOTENAME (t.name)+' WITH CHECK '+ 
+    		'ADD CONSTRAINT '+QUOTENAME (f.name)+ 
+    		' FOREIGN KEY( '+QUOTENAME (c.name)+')'+
+    		' REFERENCES '+QUOTENAME (rs.name)+'.'+QUOTENAME (rt.name)+' ('+QUOTENAME (rc.name)+');'
     FROM sys.foreign_keys f
     	INNER JOIN sys.foreign_key_columns fkc 
     		ON (fkc.constraint_object_id = f.object_id)
@@ -56,33 +56,33 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
     create view [dbo].[vw_LIST_SYNONYMS]
     AS 
 	SELECT
-		synonym_schema = c.name,
-		synonym_name = s.name, 
-		server_name= COALESCE(PARSENAME(s.base_object_name,4),@@servername), 
-		database_name=COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID())), 
+		synonym_schema = QUOTENAME (c.name),
+		synonym_name = QUOTENAME (s.name), 
+		server_name= QUOTENAME (COALESCE(PARSENAME(s.base_object_name,4),@@servername)), 
+		database_name=QUOTENAME (COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID()))), 
 		schema__name=COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID())), 
-		object__name=PARSENAME(s.base_object_name,1),
-		drop_statement = 'drop synonym '+ c.name+'.'+s.name+';',
-		create_statement = 'create synonym '+ c.name+'.'+s.name+ ' for '+
-					COALESCE(PARSENAME(s.base_object_name,4),@@servername)+'.'+
-					COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID()))+'.'+
-					COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID()))+'.'+
-					PARSENAME(s.base_object_name,1)+';'
+		object__name=QUOTENAME (PARSENAME(s.base_object_name,1)),
+		drop_statement = 'drop synonym '+ QUOTENAME (c.name)+'.'+QUOTENAME (s.name)+';',
+		create_statement = 'create synonym '+ QUOTENAME (c.name)+'.'+QUOTENAME (s.name)+ ' for '+
+					QUOTENAME (COALESCE(PARSENAME(s.base_object_name,4),@@servername))+'.'+
+					QUOTENAME (COALESCE(PARSENAME(s.base_object_name,3),DB_NAME(DB_ID())))+'.'+
+					QUOTENAME (COALESCE(PARSENAME(s.base_object_name,2),SCHEMA_NAME(SCHEMA_ID())))+'.'+
+					QUOTENAME (PARSENAME(s.base_object_name,1))+';'
 	FROM sys.synonyms s
 	INNER JOIN sys.schemas c ON s.schema_id=c.schema_id
 
 # Query Table Definitions
 
-	SELECT SCHEMANAME = s.name,
-		tablename = t.name,
-		column_name = c.name,
+	SELECT SCHEMANAME = QUOTENAME (s.name),
+		tablename = QUOTENAME (t.name),
+		column_name = QUOTENAME (c.name),
 		type = y.name,
 	        precision = ISNULL(CAST(NULLIF(c.precision,0) AS INT), c.max_length),
 	        c.scale
-	FROM JHA_Archive.sys.tables t
-	INNER JOIN JHA_Archive.sys.schemas s ON (t.schema_id=s.schema_id)
-	INNER JOIN JHA_Archive.sys.columns c ON (c.object_id = t.object_id)
-	INNER JOIN JHA_Archive.sys.types y ON (c.system_type_id = y.system_type_id)
+	FROM sys.tables t
+	INNER JOIN sys.schemas s ON (t.schema_id=s.schema_id)
+	INNER JOIN sys.columns c ON (c.object_id = t.object_id)
+	INNER JOIN sys.types y ON (c.system_type_id = y.system_type_id)
 
 # Query Table Size
 

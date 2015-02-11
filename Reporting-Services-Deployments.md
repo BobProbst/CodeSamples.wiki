@@ -1,3 +1,6 @@
+Development Home:  [http://srdrs010/Reports/Pages/Folder.aspx](http://srdrs010/Reports/Pages/Folder.aspx) <br/>
+Development TargetServerURL:  http://srdrs010/reportserver` 
+
 Test Home:  [http://sr2rs010/Reports_SQL2008R2/Pages/Folder.aspx](http://sr2rs010/Reports_SQL2008R2/Pages/Folder.aspx) <br/>
 Test TargetServerURL:  `http://sr2rs010/Reportserver_SQL2008R2` 
   

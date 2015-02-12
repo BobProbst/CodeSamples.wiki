@@ -7,6 +7,7 @@
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)
 * [SQL Change Checklist](https://github.com/BobProbst/CodeSamples/wiki/SQL-Change-Checklist)
 * [Reporting Services Deployments](https://github.com/BobProbst/CodeSamples/wiki/Reporting-Services-Deployments)
+* [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
 
 Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

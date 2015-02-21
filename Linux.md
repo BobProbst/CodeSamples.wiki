@@ -1,3 +1,7 @@
+###Glances
+terminal: `glances`<br/>
+shows system information
+***
 ###Apache Processes
 Restart Apache: `sudo apache2ctl restart`<br/>
 Stop Apache: `sudo apache2ctl stop`<br/>

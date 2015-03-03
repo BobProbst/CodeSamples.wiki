@@ -8,6 +8,7 @@
 * [SQL Change Checklist](https://github.com/BobProbst/CodeSamples/wiki/SQL-Change-Checklist)
 * [SSRS Deployments](https://github.com/BobProbst/CodeSamples/wiki/Reporting-Services-Deployments)
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
+* [Home Printer Setup](https://github.com/BobProbst/CodeSamples/wiki/HP-Printer-Setup-stuff)
 
 Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

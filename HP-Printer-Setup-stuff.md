@@ -2,4 +2,6 @@
 <br/>
 **Config Page:**  http://192.168.1.12/SSI/Auth/set_config_webServices.htm<br/>
 <br/>
-You can find the ePrint id on the HP Web Services Tab
+You can find the ePrint id on the HP Web Services Tab<br/>
+<br/>
+**On Linux:**  Delete all printers then open Terminal `sudo hp-setup -i`

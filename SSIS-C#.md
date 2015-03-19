@@ -4,6 +4,7 @@
 * [Variable Assignment](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#variable-assignment)
 * [Arrays](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#arrays)
 * [DataType Conversion](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#datatype-conversion)
+* [Execute SSRS Report from SSIS Package](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#datatype-conversion)
 
 ***
 
@@ -53,3 +54,7 @@ Reference:  http://msdn.microsoft.com/en-us/library/bb397679.aspx
 
     //Convert class is case sensitive?? convert doesn't work
     Dts.Variables["User::file_year"].Value = Convert.ToInt16(FileBits[3]);
+
+***
+# Execute SSRS Report from SSIS Package
+https://msbimentalist.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-package/

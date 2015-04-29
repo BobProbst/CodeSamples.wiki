@@ -7,6 +7,7 @@
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)
 * [SQL Change Checklist](https://github.com/BobProbst/CodeSamples/wiki/SQL-Change-Checklist)
 * [SSRS Deployments](https://github.com/BobProbst/CodeSamples/wiki/Reporting-Services-Deployments)
+* [SSIS Deployments](https://github.com/BobProbst/CodeSamples/wiki/SSIS-Deployments)
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
 * [Home Printer Setup](https://github.com/BobProbst/CodeSamples/wiki/HP-Printer-Setup-stuff)
 

@@ -22,7 +22,7 @@ cr1db012/inst2k8r2
 8.	Name of Database(s)
 
 9.	Security / user accounts required <br/>
-None
+None SA_SR1BIS01_JOBS
 
 10.	SQL Agent Jobs, Scheduled Tasks and SSIS needed<br/>
 None or I will set Agent Job up manually

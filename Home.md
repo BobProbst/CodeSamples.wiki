@@ -6,7 +6,7 @@
 * [Power Shell](https://github.com/BobProbst/CodeSamples/wiki/Power-Shell)
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)
 * [SQL Change Checklist](https://github.com/BobProbst/CodeSamples/wiki/SQL-Change-Checklist)
-* [SSRS Deployments](https://github.com/BobProbst/CodeSamples/wiki/Reporting-Services-Deployments)
+* [SSRS Deployments](https://github.com/BobProbst/CodeSamples/wiki/SSRS-Deployments)
 * [SSIS Deployments](https://github.com/BobProbst/CodeSamples/wiki/SSIS-Deployments)
 * [SQL 2012 Data Servers](https://github.com/BobProbst/CodeSamples/wiki/SQL-2012-Data-Servers)
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)

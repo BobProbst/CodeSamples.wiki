@@ -13,7 +13,7 @@
 		+@BR+@BR+'Process originally created by Bob Probst.'
         
 	EXEC msdb.dbo.sp_send_dbmail
-		@profile_name = 'dbmail',
+		@profile_name = 'dba',
 		@recipients = @EmailRecipients,
 		@subject = @vcSubject,
 		@Body =@vcMessage,

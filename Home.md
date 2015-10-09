@@ -11,6 +11,7 @@
 * [SQL 2012 Data Servers](https://github.com/BobProbst/CodeSamples/wiki/SQL-2012-Data-Servers)
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
 * [Home Printer Setup](https://github.com/BobProbst/CodeSamples/wiki/HP-Printer-Setup-stuff)
+* [Change Management Docs](https://github.com/BobProbst/CodeSamples/wiki/Change-Management-Docs)
 
 Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

@@ -34,7 +34,7 @@ Run in batches:  First drop all constraints, then truncate all, then add all con
     	account_dimension_id 
     FROM dbo.staging_FACT ) 
     
-    DELETE FROM CTE Where RowNumber > 1
+    --DELETE FROM CTE Where RowNumber > 1
     
     SELECT * FROM CTE Where RowNumber > 1
 

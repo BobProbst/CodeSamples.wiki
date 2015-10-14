@@ -16,8 +16,7 @@ None
 Single Script
 
 7.	Name of Database Server(s)<br/>
-cr1db011/inst2k8<br/>
-cr1db012/inst2k8r2
+sr1sql12
 
 8.	Name of Database(s)
 

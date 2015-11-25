@@ -1,13 +1,11 @@
 1.	Deployment date and time preferred
+Anytime
 
-2.	Track-It Work Order Number<br/>
-NA
-
-3.	TFS work item (Change Request or Task)<br/>
-TFS XXXX
+2.	TFS work item (Change Request or Task)<br/>
+PBI XXXX
 
 4.	Location of scripts in TFS<br/>
-Linked to parent change request (TFS XXXX)
+Linked to this Task
 
 5.	Other deployments dependencies including reporting, application and web components<br/>
 None
@@ -16,7 +14,7 @@ None
 Single Script
 
 7.	Name of Database Server(s)<br/>
-sr1sql12
+sr1sql12   l_ag_businessob,1317
 
 8.	Name of Database(s)
 

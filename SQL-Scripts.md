@@ -109,3 +109,10 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 		t.Name, s.Name, p.Rows
 	ORDER BY 
 		t.Name
+
+# Query Active Directory
+http://www.sqlservercentral.com/articles/Active+Directory/138308/
+
+	EXEC master..xp_logininfo @acctname = 'mydomain\lizaguirre',@option = 'all' -- Show all paths a user gets his auth from
+	
+	EXEC master..xp_logininfo @acctname = 'mydomain\authenticatedusers',@option = 'members'     -- show group members

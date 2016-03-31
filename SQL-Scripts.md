@@ -116,3 +116,18 @@ http://www.sqlservercentral.com/articles/Active+Directory/138308/
 	EXEC master..xp_logininfo @acctname = 'mydomain\lizaguirre',@option = 'all' -- Show all paths a user gets his auth from
 	
 	EXEC master..xp_logininfo @acctname = 'mydomain\authenticatedusers',@option = 'members'     -- show group members
+
+# Rename Indexes/Keys
+
+	SELECT 
+		 TableName = QUOTENAME(t.name),
+		 IndexName = QUOTENAME(ind.name),
+		 rename = 'EXEC sp_rename '''+QUOTENAME(t.name)+'.'+QUOTENAME(ind.name)+''', '''+QUOTENAME(ind.name)+''''
+	FROM 
+		 sys.indexes ind 
+	INNER JOIN 
+		 sys.index_columns ic ON  ind.object_id = ic.object_id and ind.index_id = ic.index_id 
+	INNER JOIN 
+		 sys.columns col ON ic.object_id = col.object_id and ic.column_id = col.column_id 
+	INNER JOIN 
+		 sys.tables t ON ind.object_id = t.object_id 

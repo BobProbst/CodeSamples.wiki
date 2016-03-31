@@ -122,7 +122,7 @@ http://www.sqlservercentral.com/articles/Active+Directory/138308/
 	SELECT 
 		 TableName = QUOTENAME(t.name),
 		 IndexName = QUOTENAME(ind.name),
-		 rename = 'EXEC sp_rename '''+QUOTENAME(t.name)+'.'+QUOTENAME(ind.name)+''', '''+QUOTENAME(ind.name)+''''
+		 rename = 'EXEC sp_rename '''+QUOTENAME(t.name)+'.'+QUOTENAME(ind.name)+''', '''+ind.name+''''
 	FROM 
 		 sys.indexes ind 
 	INNER JOIN 

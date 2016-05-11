@@ -3,3 +3,5 @@
     FFB Blue    #0082c6    0 130 198
 
 SMTP Connection:  smtp.hq.first.int
+
+[Connecting to TFS from any version of Visual Studio](http://blog.jessehouwing.nl/2013/10/connecting-to-tfs-from-any-version-of.html)

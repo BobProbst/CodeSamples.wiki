@@ -1,6 +1,7 @@
 * [SSIS References](https://github.com/BobProbst/CodeSamples/wiki/SSIS-References)
 * [SSIS C#](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23)
 * [SQL Scripts](https://github.com/BobProbst/CodeSamples/wiki/SQL-Scripts)
+* [SQL AD Queries](https://github.com/BobProbst/CodeSamples/wiki/SQL-AD-Querying)
 * [Agent Jobs](https://github.com/BobProbst/CodeSamples/wiki/Agent-Jobs)
 * [Miscellaneous](https://github.com/BobProbst/CodeSamples/wiki/Miscellaneous)
 * [Power Shell](https://github.com/BobProbst/CodeSamples/wiki/Power-Shell)

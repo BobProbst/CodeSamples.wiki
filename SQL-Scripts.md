@@ -131,3 +131,28 @@ http://www.sqlservercentral.com/articles/Active+Directory/138308/
 		 sys.columns col ON ic.object_id = col.object_id and ic.column_id = col.column_id 
 	INNER JOIN 
 		 sys.tables t ON ind.object_id = t.object_id 
+
+# Delete All Objects
+
+	SELECT  'DROP VIEW ' + SCHEMA_NAME(schema_id) + '.' + QUOTENAME(name)
+	FROM    sys.views
+	UNION ALL
+	SELECT  'DROP procedure ' + SCHEMA_NAME(schema_id) + '.' + QUOTENAME(name)
+	FROM    sys.procedures
+	UNION ALL
+	SELECT  'DROP function ' + SCHEMA_NAME(schema_id) + '.' + QUOTENAME(name)
+	FROM    sys.objects
+	WHERE   type = 'fn'
+	UNION ALL
+	SELECT  'ALTER TABLE ' + QUOTENAME(SCHEMA_NAME(t.schema_id)) + '.' + QUOTENAME(t.name) + ' DROP CONSTRAINT ' + QUOTENAME(f.name) + ';'
+	FROM    sys.foreign_keys f
+			INNER JOIN sys.foreign_key_columns fkc ON ( fkc.constraint_object_id = f.object_id )
+			INNER JOIN sys.tables t ON ( t.object_id = fkc.parent_object_id )
+	UNION ALL
+	SELECT  'DROP TABLE ' + SCHEMA_NAME(schema_id) + '.' + QUOTENAME(name)
+	FROM    sys.tables
+	UNION ALL
+	SELECT  'drop schema ' + QUOTENAME(name)
+	FROM    sys.schemas
+	WHERE   principal_id = 1
+			AND name <> 'dbo';

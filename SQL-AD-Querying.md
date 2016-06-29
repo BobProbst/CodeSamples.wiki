@@ -26,6 +26,32 @@ http://www.sqlservercentral.com/articles/Active+Directory/138308/
 				   AND memberOf=''CN=G_EDM_Leadership,OU=EDM,OU=Applications,OU=Infrastructure Management,DC=hq,DC=first,DC=int'' 
 				ORDER BY CN');
 
+# Find all groups that a user is a member of
+	DECLARE @LdapUsername NVARCHAR(256) = 'rprobst';
+	DECLARE @Query NVARCHAR(1024);
+	DECLARE @Path NVARCHAR(1024);
+    
+	SET @Query = '
+		SELECT @Path = distinguishedName
+		FROM OPENQUERY(ADSI, ''
+			SELECT distinguishedName 
+			FROM ''''LDAP://DC=hq,DC=first,DC=int''''
+			WHERE 
+			objectClass = ''''user'''' AND
+			sAMAccountName = ''''' + @LdapUsername + '''''
+			'')
+		';
+		
+	EXEC sp_executesql @Query, N'@Path NVARCHAR(1024) OUTPUT', @Path = @Path OUTPUT; 
+		
+	SET @Query = '
+		SELECT name 		
+		FROM OPENQUERY(ADSI,
+		''<LDAP://DC=hq,DC=first,DC=int>;(&(objectClass=group)(objectCategory=group)(member:1.2.840.113556.1.4.1941:=' + @Path + '));name;subtree'')
+		order by 1	';
+
+	EXEC sp_executesql @Query; 
+
 # Script for nested AD Trees
 	DECLARE @tableau_AD TABLE
 		(

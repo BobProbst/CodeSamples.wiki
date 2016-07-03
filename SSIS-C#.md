@@ -5,7 +5,7 @@
 * [Arrays](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#arrays)
 * [DataType Conversion](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#datatype-conversion)
 * [Execute SSRS Report from SSIS Package](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#execute-ssrs-report-from-ssis-package)
-* [Extract File Properties]
+* [Extract File Properties](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#extract-file-properties)
 
 ***
 

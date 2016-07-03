@@ -6,6 +6,7 @@
 * [DataType Conversion](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#datatype-conversion)
 * [Execute SSRS Report from SSIS Package](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#execute-ssrs-report-from-ssis-package)
 * [Extract File Properties](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#extract-file-properties)
+* [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
 
 ***
 
@@ -85,5 +86,5 @@ https://msbimentalist.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-pac
 
 ***
 # Data Flow Script Component Variables
-https://hernandezpaul.wordpress.com/2012/12/14/read-and-write-variables-in-a-script-component-in-ssis-sql-server-integration-services-using-c/
+https://hernandezpaul.wordpress.com/2012/12/14/read-and-write-variables-in-a-script-component-in-ssis-sql-server-integration-services-using-c/ <br/>
 	using Microsoft.SqlServer.Dts.Runtime;

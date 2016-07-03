@@ -89,3 +89,26 @@ https://msbimentalist.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-pac
 https://hernandezpaul.wordpress.com/2012/12/14/read-and-write-variables-in-a-script-component-in-ssis-sql-server-integration-services-using-c/ <br/>
 
 	using Microsoft.SqlServer.Dts.Runtime;
+
+    private void WriteVariable(String varName, Object varValue)
+    {
+      IDTSVariables100 vars = null;
+      VariableDispenser.LockForWrite(varName);
+      VariableDispenser.GetVariables(out vars);
+      try
+      {
+        vars[varName].Value = varValue;
+      }
+      finally
+      {
+        vars.Unlock();
+      }
+    }
+
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        if (Row.CompanyRefId == Variables.GAAPHeaderKey)
+            this.WriteVariable("User::Header_Row_Count", Variables.LocalRowCount);
+
+
+    }

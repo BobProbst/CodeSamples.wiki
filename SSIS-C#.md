@@ -5,6 +5,7 @@
 * [Arrays](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#arrays)
 * [DataType Conversion](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#datatype-conversion)
 * [Execute SSRS Report from SSIS Package](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#execute-ssrs-report-from-ssis-package)
+* [Extract File Properties]
 
 ***
 
@@ -58,3 +59,26 @@ Reference:  http://msdn.microsoft.com/en-us/library/bb397679.aspx
 ***
 # Execute SSRS Report from SSIS Package
 https://msbimentalist.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-package/
+
+***
+# Extract File Properties
+	using System.IO;
+
+	public void Main()
+	{
+            // Variable for file information
+            FileInfo fileInfo;
+
+            // Fill fileInfo variable with file information
+            fileInfo = new FileInfo(Dts.Variables["User::InboundFullPath"].Value.ToString());
+
+            // Get the rest of the file properties if the file exists
+            if (fileInfo.Exists)
+            {
+                // Get file creation date
+                Dts.Variables["User::InboundFileCreateDate"].Value = fileInfo.CreationTime;
+
+            }
+
+            Dts.TaskResult = (int)ScriptResults.Success;
+	}

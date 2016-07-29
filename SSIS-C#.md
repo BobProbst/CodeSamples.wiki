@@ -59,7 +59,7 @@ Reference:  http://msdn.microsoft.com/en-us/library/bb397679.aspx
 
 ***
 # Execute SSRS Report from SSIS Package
-https://msbimentalist.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-package/
+https://sunilreddyenugala.wordpress.com/2011/12/27/execute-ssrs-report-from-ssis-package/
 
 ***
 # Extract File Properties

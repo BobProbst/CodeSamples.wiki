@@ -112,6 +112,7 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 
 # Rename Indexes/Keys
 You will need to supply the new name. 
+
 	SELECT DISTINCT
 			tablename = OBJECT_NAME(o.parent_object_id) ,
 			constraint_type = o.type_desc ,

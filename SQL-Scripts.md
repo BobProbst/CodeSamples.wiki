@@ -1,4 +1,4 @@
-# Truncating Tables with Constraints
+# Truncating Tables with FK Constraints
 
 Run in batches:  First drop all constraints, then truncate all, then add all constraints back 
 
@@ -113,17 +113,20 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 # Rename Indexes/Keys
 
 	SELECT DISTINCT
-		 TableName = QUOTENAME(t.name),
-		 IndexName = QUOTENAME(ind.name),
-		 rename = 'EXEC sp_rename '''+QUOTENAME(t.name)+'.'+QUOTENAME(ind.name)+''', '''+ind.name+''''
-	FROM 
-		 sys.indexes ind 
-	INNER JOIN 
-		 sys.index_columns ic ON  ind.object_id = ic.object_id and ind.index_id = ic.index_id 
-	INNER JOIN 
-		 sys.columns col ON ic.object_id = col.object_id and ic.column_id = col.column_id 
-	INNER JOIN 
-		 sys.tables t ON ind.object_id = t.object_id 
+			tablename = OBJECT_NAME(o.parent_object_id) ,
+			constraint_type = o.type_desc ,
+			schemaname = SCHEMA_NAME(o.schema_id) ,
+			constraint_name = o.name ,
+			def = COALESCE(chk.definition, df.definition, 'refers to table ' + OBJECT_NAME(fk.referenced_object_id), '') ,
+			rename = 'EXEC sp_rename ''' + QUOTENAME(SCHEMA_NAME(o.schema_id)) + '.' + QUOTENAME(o.name) + ''', ' ,
+			new_name = '''' + QUOTENAME(o.name) + ''';'
+	FROM    sys.objects o
+			LEFT JOIN sys.check_constraints chk ON chk.object_id = o.object_id
+			LEFT JOIN sys.default_constraints df ON df.object_id = o.object_id
+			LEFT JOIN sys.foreign_key_columns fk ON fk.constraint_object_id = o.object_id
+	WHERE   o.type IN ( 'C', 'F', 'D', 'PK' )
+	ORDER BY constraint_type ,
+			tablename;
 
 # Delete All Objects
 

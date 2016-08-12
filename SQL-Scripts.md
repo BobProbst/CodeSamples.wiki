@@ -112,7 +112,7 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 
 # Rename Indexes/Keys
 
-	SELECT 
+	SELECT DISTINCT
 		 TableName = QUOTENAME(t.name),
 		 IndexName = QUOTENAME(ind.name),
 		 rename = 'EXEC sp_rename '''+QUOTENAME(t.name)+'.'+QUOTENAME(ind.name)+''', '''+ind.name+''''

@@ -1,4 +1,4 @@
-Recursively search a directory for in-file text and output results to file.
+## Recursively search a directory for in-file text and output results to file.
 
     C:\Users\rprobst>powershell
     Windows PowerShell
@@ -7,3 +7,6 @@ Recursively search a directory for in-file text and output results to file.
     PS C:\Users\rprobst> cd C:\LocalDevelopment
     PS C:\LocalDevelopment> get-childitem -include *.dtsx -rec | select-string -pattern "SR1JHA01" | 
     Out-File sr1jha01.txt -append -width 1000
+
+## Query AD group permissions
+`Get-ADGroupMember G_SSRS_EDM -Recursive | ft`

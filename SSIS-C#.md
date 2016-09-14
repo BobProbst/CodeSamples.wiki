@@ -7,6 +7,7 @@
 * [Execute SSRS Report from SSIS Package](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#execute-ssrs-report-from-ssis-package)
 * [Extract File Properties](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#extract-file-properties)
 * [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
+* [Log Messages to Output](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#log-messages-to-output)
 
 ***
 
@@ -112,3 +113,12 @@ https://hernandezpaul.wordpress.com/2012/12/14/read-and-write-variables-in-a-scr
 
 
     }
+
+***
+# Log Messages to Output 
+Instead of MeaasageBox.Show)
+
+     bool fireAgain = true;
+     Dts.Events.FireInformation(0, "Download File", "Start downloading " + Dts.Variables["NAICS_File_URL"].Value.ToString(), string.Empty, 0, ref fireAgain);
+     .... More Code ....
+     Dts.Events.FireError(0, "Download File", "Download failed: " + ex.Message, string.Empty, 0);

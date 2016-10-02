@@ -13,6 +13,7 @@
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
 * [Home Printer Setup](https://github.com/BobProbst/CodeSamples/wiki/HP-Printer-Setup-stuff)
 * [Change Management Docs](https://github.com/BobProbst/CodeSamples/wiki/Change-Management-Docs)
+* [SQL Wagner-Fischer Algorithm](https://github.com/BobProbst/CodeSamples/wiki/SQL-Wagner-Fischer-Algorithm)
 
 Pages are edited in Markdown:
 [Markdown Specifications](http://daringfireball.net/projects/markdown/basics)

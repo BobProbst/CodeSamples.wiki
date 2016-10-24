@@ -9,7 +9,6 @@
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)
 * [SSRS Deployments](https://github.com/BobProbst/CodeSamples/wiki/SSRS-Deployments)
 * [SSIS Deployments](https://github.com/BobProbst/CodeSamples/wiki/SSIS-Deployments)
-* [SQL 2012 Data Servers](https://github.com/BobProbst/CodeSamples/wiki/SQL-2012-Data-Servers)
 * [BO Query Builder](https://github.com/BobProbst/CodeSamples/wiki/BO-Query-Builder)
 * [Home Printer Setup](https://github.com/BobProbst/CodeSamples/wiki/HP-Printer-Setup-stuff)
 * [Change Management Docs](https://github.com/BobProbst/CodeSamples/wiki/Change-Management-Docs)

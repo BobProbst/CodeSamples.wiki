@@ -13,6 +13,6 @@ You can find the ePrint id on the HP Web Services Tab:  <br/>
 eupa8267agy37@hpeprint.com<br/>
 bob.probst.printer@hpeprint.com<br/>
 <br/>
+Register the printer with HP:  https://www.hpconnected.com/us/en#devices/ <br/>
+<br/>
 Then you can go here to register the printer address with Google Cloud Services: <br/> https://www.google.com/intl/en/cloudprint/learn/setup-hp.html
-<br/>
-<br/>

@@ -15,4 +15,10 @@ bob.probst.printer@hpeprint.com<br/>
 <br/>
 Register the printer with HP:  https://www.hpconnected.com/us/en#devices/ <br/>
 <br/>
-Then you can go here to register the printer address with Google Cloud Services: <br/> https://www.google.com/intl/en/cloudprint/learn/setup-hp.html
+Then you can go here to register the printer address with Google Cloud Services: <br/> https://www.google.com/intl/en/cloudprint/learn/setup-hp.html<br/>
+<br/>
+Then you have to share it with other google users:<br/>
+https://www.google.com/cloudprint#printers<br/>
+https://support.google.com/cloudprint/answer/2541899?hl=en&ref_topic=4456286<br/>
+<br/>
+To see your cloud print options:  chrome://devices/<br/>

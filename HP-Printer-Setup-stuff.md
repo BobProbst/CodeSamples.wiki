@@ -6,6 +6,7 @@ If the Printer can't connect to WiFi, press WPS button on Router.<br/>
 <br/>
 **Config Page:**  http://192.168.1.8/SSI/Auth/set_config_webServices.htm<br/>
 <br/>
-You can find the ePrint id on the HP Web Services Tab:  eupa8267agy37@hpeprint.com<br/>
+You can find the ePrint id on the HP Web Services Tab:  <br/>eupa8267agy37@hpeprint.com
+<br/>bob.probst.printer@hpeprint.com<br/>
 <br/>
 **On Linux:**  Delete all printers then open Terminal `sudo hp-setup -i`

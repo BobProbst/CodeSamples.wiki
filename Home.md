@@ -4,6 +4,7 @@
 * [SQL AD Queries](https://github.com/BobProbst/CodeSamples/wiki/SQL-AD-Querying)
 * [Microsoft Formatting Types](https://msdn.microsoft.com/en-us/library/fbxft59x.aspx)
 * [Agent Jobs](https://github.com/BobProbst/CodeSamples/wiki/Agent-Jobs)
+* [Master Data Services](https://github.com/BobProbst/CodeSamples/wiki/Master-Data-Services)
 * [Miscellaneous](https://github.com/BobProbst/CodeSamples/wiki/Miscellaneous)
 * [Power Shell](https://github.com/BobProbst/CodeSamples/wiki/Power-Shell)
 * [Linux](https://github.com/BobProbst/CodeSamples/wiki/Linux)

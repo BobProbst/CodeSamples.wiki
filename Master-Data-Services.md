@@ -10,7 +10,8 @@ http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach<br
 [How to Deploy Master Data Services Models Between Environments](http://www.sqlchick.com/entries/2015/3/16/how-to-deploy-master-data-services-models-between-environments)<br\>
 [Video](https://technet.microsoft.com/en-us/library/hh780972.aspx)<br\>
 ###MAN<br\>
-	C:\Program Files\Microsoft SQL Server\120\Master Data Services\Configuration>MDSModelDeploy.exe
+	C:\Program Files\Microsoft SQL Server\120\Master Data Services\Configuration>
+		MDSModelDeploy.exe
 	MDSModelDeploy <commands> [ <options> ]
 
 	Commands:
@@ -28,7 +29,8 @@ http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach<br
 		Create an XML package file for the specified model.
 
 	deployclone
-		Deploy a clone of a model. All Names and IDs will be identical to the model in the package.
+		Deploy a clone of a model. All Names and IDs will be identical to the
+		model in the package.
 
 	deploynew
 		Create a new model by deploying a model package.

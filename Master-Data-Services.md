@@ -52,3 +52,37 @@ http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach<br
 	1. Display the help for the deploynew command
 
 	MDSModelDeploy help deploynew
+
+#Truncate all Members of an Entity
+	DECLARE @entity VARCHAR(300) = 'Silverlake_to_Workday_Account_Mapping'
+	DECLARE @model VARCHAR(300) = 'Workday'
+
+	DECLARE @sql NVARCHAR(MAX) = N'
+		SELECT  *
+		FROM    [mdm].'+@model+'_'+@entity +';
+
+		TRUNCATE TABLE [stg].'+@entity +'_Leaf;
+
+
+		INSERT  INTO [stg].'+@entity +'_Leaf
+				( ImportType ,
+				  ImportStatus_ID ,
+				  BatchTag ,
+				  Code
+				)
+				SELECT  4 AS ImportType ,
+						0 AS ImportStatus_ID ,
+						''Delete'' AS BatchTag ,
+						Code
+				FROM    [mdm].'+@model+'_'+@entity +';
+
+		SELECT  *
+		FROM    [stg].'+@entity +'_Leaf
+
+		EXEC stg.udp_'+@entity +'_Leaf @VersionName = ''VERSION_1'', @LogFlag = 0, @BatchTag = ''Delete''
+
+		SELECT  *
+		FROM    stg.viw_'+@entity+'_MemberErrorDetails
+		'
+
+	EXECUTE (@SQL)

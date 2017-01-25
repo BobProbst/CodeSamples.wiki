@@ -200,3 +200,20 @@ You will need to supply the new name.
 
 	END
 	GO
+
+# Query Object Dependencies 
+	CREATE TABLE [dbo].[Table_Dependencies](
+		[objectname] [varchar](max) NOT NULL,
+		[referenced_by] [nvarchar](max) NULL,
+		[type_desc] [nvarchar](60) NULL
+	) 
+	go
+
+	SELECT SCHEMA_NAME(schema_id)+'.'+name,
+	'INSERT INTO dbo.Table_Dependencies 
+	SELECT objectname = '''+SCHEMA_NAME(schema_id)+'.'+name+''',
+		referenced_by = referencing_schema_name+''.''+ referencing_entity_name,
+		type_desc 
+	FROM sys.dm_sql_referencing_entities ('''+SCHEMA_NAME(schema_id)+'.'+name+''', ''OBJECT'') 
+	LEFT join sys.objects ON referencing_id = OBJECT_ID;'
+	 FROM sys.tables

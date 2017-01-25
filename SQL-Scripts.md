@@ -217,3 +217,15 @@ You will need to supply the new name.
 	FROM sys.dm_sql_referencing_entities ('''+SCHEMA_NAME(schema_id)+'.'+name+''', ''OBJECT'') 
 	LEFT join sys.objects ON referencing_id = OBJECT_ID;'
 	 FROM sys.tables
+
+	--Query Column Dependencies 
+	SELECT SchemaName = SCHEMA_NAME(t.schema_id),
+		tablename =  (t.name),
+		column_name =  (c.name),
+		referenced_by  = ISNULL(SCHEMA_NAME(o.schema_id)+'.'+o.name ,'Nothing'),
+		ref_type = ISNULL(o.type_desc,'') 
+	FROM sys.tables t
+	INNER JOIN sys.columns c ON (c.object_id = t.object_id)
+	left JOIN sys.sql_expression_dependencies ON t.object_id = referenced_id 
+		AND CHARINDEX(c.name,OBJECT_DEFINITION(referencing_id)) <> 0
+	left JOIN sys.objects o ON o.object_id = referencing_id

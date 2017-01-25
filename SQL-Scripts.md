@@ -229,3 +229,17 @@ You will need to supply the new name.
 	left JOIN sys.sql_expression_dependencies ON t.object_id = referenced_id 
 		AND CHARINDEX(c.name,OBJECT_DEFINITION(referencing_id)) <> 0
 	left JOIN sys.objects o ON o.object_id = referencing_id
+	
+	--finding cross-database dependencies
+	SELECT 
+		OBJECT_NAME (referencing_id) AS referencing_object, 
+		referencing_type = o.type_desc, 
+		referenced_server_name = ISNULL(referenced_server_name,@@SERVERNAME),
+		referenced_database_name, 
+		 referenced_schema_name,	
+		 referenced_entity_name
+		 
+	FROM sys.sql_expression_dependencies
+	INNER JOIN sys.objects o ON referencing_id = o.object_id
+	WHERE NULLIF(referenced_database_name,DB_NAME()) IS NOT NULL
+		  AND is_ambiguous = 0;

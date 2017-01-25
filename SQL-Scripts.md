@@ -237,8 +237,7 @@ You will need to supply the new name.
 		referenced_server_name = ISNULL(referenced_server_name,@@SERVERNAME),
 		referenced_database_name, 
 		 referenced_schema_name,	
-		 referenced_entity_name
-		 
+		 referenced_entity_name		 
 	FROM sys.sql_expression_dependencies
 	INNER JOIN sys.objects o ON referencing_id = o.object_id
 	WHERE NULLIF(referenced_database_name,DB_NAME()) IS NOT NULL

@@ -201,6 +201,23 @@ You will need to supply the new name.
 	END
 	GO
 
+	CREATE FUNCTION dbo.f_Last_Processing_Day_of_Prior_Month
+		(@test_date AS date)
+	RETURNS DATE
+	AS BEGIN
+		DECLARE @pm DATE
+
+		--get last day of prior month
+		SET @pm = DATEADD(DAY,-1*DAY(@test_date),@test_date)
+
+		--subtract a day until the date isn't a holiday or weekend
+		WHILE dbo.f_is_Holiday(@pm) = 1 or DATEPART(WEEKDAY,@pm) IN (1,7)
+			SET @pm = DATEADD(DAY,-1,@pm)
+
+		RETURN @pm
+	END
+	GO
+
 # Query Object Dependencies 
 	CREATE TABLE [dbo].[Table_Dependencies](
 		[objectname] [varchar](max) NOT NULL,

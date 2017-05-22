@@ -260,7 +260,7 @@ You will need to supply the new name.
 	WHERE NULLIF(referenced_database_name,DB_NAME()) IS NOT NULL
 		  AND is_ambiguous = 0;
 
-#Identify Missing Indexes
+# Identify Missing Indexes
 	SELECT  sys.objects.name ,
 			( avg_total_user_cost * avg_user_impact ) * ( user_seeks + user_scans ) AS Impact ,
 			'CREATE NONCLUSTERED INDEX ix_IndexName ON ' + sys.objects.name COLLATE DATABASE_DEFAULT

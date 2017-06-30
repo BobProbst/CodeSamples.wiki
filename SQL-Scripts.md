@@ -289,3 +289,98 @@ You will need to supply the new name.
 			AND OBJECTPROPERTY(sys.objects.OBJECT_ID, 'isusertable') = 1
 	ORDER BY 2 DESC ,
 			3 DESC
+
+# Query SSISDB for Performance Stats
+	SELECT   e.execution_id ,
+			 e.folder_name,
+			 e.project_name ,
+			 e.package_name ,
+			 e.project_lsn ,
+			 e.status ,
+			 status_desc = CASE e.status
+								WHEN 1 THEN 'Created'
+								WHEN 2 THEN 'Running'
+								WHEN 3 THEN 'Cancelled'
+								WHEN 4 THEN 'Failed'
+								WHEN 5 THEN 'Pending'
+								WHEN 6 THEN 'Ended Unexpectedly'
+								WHEN 7 THEN 'Succeeded'
+								WHEN 8 THEN 'Stopping'
+								WHEN 9 THEN 'Completed'
+								ELSE 'Unknown: '+CAST(e.status AS varchar)
+						   END ,
+			 e.start_time ,
+			 e.end_time ,
+			 elapsed_time_min = DATEDIFF(mi, e.start_time, e.end_time)
+			 ,e.server_name
+			 ,e.machine_name
+			 ,e.executed_as_name
+	FROM     catalog.executions e
+	ORDER BY e.execution_id DESC
+
+	DECLARE @execution_id BIGINT = NULL
+
+	SELECT e2.execution_id ,
+		   b.execution_path ,
+		   b.message_source_name ,
+		   pre_message_time = b.message_time ,
+		   post_message_time = e.message_time ,
+		   elapsed_time_min = DATEDIFF(mi, b.message_time, COALESCE(e.message_time, SYSDATETIMEOFFSET())) ,
+		   r.message ,
+		   ROWs = CAST(NULL AS BIGINT)
+	FROM   (   SELECT em.operation_id ,
+					  em.package_name ,
+					  em.message_source_id ,
+					  em.execution_path ,
+					  em.message_source_name ,
+					  em.message_time ,
+					  em.package_path
+			   FROM   catalog.event_messages em
+			   WHERE  em.event_name IN ( 'OnPreExecute' )
+		   ) AS b
+		   LEFT JOIN (   SELECT em.operation_id ,
+								em.package_name ,
+								em.message_source_id ,
+								em.execution_path ,
+								em.message_time
+						 FROM   catalog.event_messages em
+						 WHERE  em.event_name IN ( 'OnPostExecute' )
+					 ) AS e ON b.operation_id = e.operation_id
+							   AND b.package_name = e.package_name
+							   AND b.message_source_id = e.message_source_id
+							   AND b.[execution_path] = e.[execution_path]
+		   LEFT JOIN (   SELECT em.operation_id ,
+								em.package_name ,
+								em.message_source_id ,
+								em.execution_path ,
+								em.message
+						 FROM   catalog.event_messages em
+						 WHERE  em.message LIKE '% wrote % rows%'
+					 ) AS r ON r.operation_id = b.operation_id
+							   AND r.package_name = b.package_name
+							   AND r.message_source_id = b.message_source_id
+							   AND r.execution_path = b.execution_path
+		   INNER JOIN [catalog].executions e2 ON b.operation_id = e2.execution_id
+	WHERE  e2.execution_id = @execution_id
+	UNION ALL
+	SELECT e2.execution_id ,
+		   err.execution_path ,
+		   err.message_source_name ,
+		   err.message_time ,
+		   NULL ,
+		   NULL ,
+		   err.message ,
+		   NULL
+	FROM   [catalog].executions e2
+		   INNER JOIN (   SELECT em.operation_id ,
+								 em.package_name ,
+								 em.package_path ,
+								 em.message_source_name ,
+								 em.execution_path ,
+								 Message = em.event_name +'::'+ em.message ,
+								 em.message_time
+						  FROM   catalog.event_messages em
+						  WHERE  em.event_name IN ( 'OnError', 'OnWarning' )
+					  ) AS err ON err.operation_id = e2.execution_id
+	WHERE  e2.execution_id = @execution_id
+	ORDER BY 4

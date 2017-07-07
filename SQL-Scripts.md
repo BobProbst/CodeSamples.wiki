@@ -384,3 +384,20 @@ You will need to supply the new name.
 					  ) AS err ON err.operation_id = e2.execution_id
 	WHERE  e2.execution_id = @execution_id
 	ORDER BY 4
+
+# Query SSRS Usage
+	USE ReportServer
+	GO
+
+	SELECT   EL.UserName ,
+			 C.Path ,
+			 C.Name ,
+			 times_accessed = COUNT(1) ,
+			 last_date_Accessed = MAX(CAST(EL.TimeStart AS DATE))
+	FROM     ReportServer.dbo.ExecutionLog ( NOLOCK ) EL
+			 INNER JOIN ReportServer.dbo.Catalog ( NOLOCK ) C ON EL.ReportID = C.ItemID
+	GROUP BY EL.UserName ,
+			 C.Name ,
+			 C.Path
+	ORDER BY C.Path ,
+			 C.Name;

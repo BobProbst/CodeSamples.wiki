@@ -387,6 +387,7 @@ You will need to supply the new name.
 
 # Query SSRS Usage
 https://thesqlpro.com/2012/07/09/ssrs-report-usage-statistics/
+
 	USE ReportServer
 	GO
 

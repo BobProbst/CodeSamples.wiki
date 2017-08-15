@@ -1,3 +1,7 @@
+# Delete Object If It Exists
+	IF OBJECT_ID(N'dbo.SHADOW_CFOFFL', N'U') IS NOT NULL 
+		   DROP TABLE dbo.SHADOW_CFOFFL
+
 # Truncating Tables with FK Constraints
 
 Run in batches:  First drop all constraints, then truncate all, then add all constraints back 

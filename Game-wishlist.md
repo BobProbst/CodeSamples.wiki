@@ -1,2 +1,2 @@
-[Aegis Defender](http://www.aegisthegame.com/)
+[Aegis Defender](http://www.aegisthegame.com/)  
 Stellaris

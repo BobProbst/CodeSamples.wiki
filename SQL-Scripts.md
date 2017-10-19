@@ -407,3 +407,26 @@ https://thesqlpro.com/2012/07/09/ssrs-report-usage-statistics/
 			 C.Path
 	ORDER BY C.Path ,
 			 C.Name;
+
+# Generate List of Dates
+Also works with numbers
+
+	DECLARE @testdate DATE = GETDATE()
+	DECLARE @startdate DATE  --first day of current month
+	DECLARE @enddate DATE	--last day of current month
+
+	SET @startdate = DATEADD(DAY,-1*DAY(@testdate)+1,@testdate)
+	SET @enddate = DATEADD(DAY,-1*DAY(DATEADD(MONTH,1,@testdate)),DATEADD(MONTH,1,@testdate))
+
+	PRINT @testdate
+	PRINT @startdate
+	PRINT @enddate
+
+	;WITH gen AS (
+		SELECT @startdate AS d
+		UNION ALL
+		SELECT DATEADD(DAY,1,d) FROM gen WHERE DATEADD(DAY,1,d)<=@enddate
+	)
+	SELECT d
+	FROM gen
+	option (maxrecursion 10000)

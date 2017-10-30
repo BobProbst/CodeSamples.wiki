@@ -7,11 +7,11 @@ http://www.jamesserra.com/archive/2012/09/master-data-services-versioning/
 http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach
 
 ### MDSModelDeploy.exe
-[Deploy a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479646.aspx)<br\>
-[Create a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479639.aspx)<br\>
-[How to Deploy Master Data Services Models Between Environments](http://www.sqlchick.com/entries/2015/3/16/how-to-deploy-master-data-services-models-between-environments)<br\>
-[Video](https://technet.microsoft.com/en-us/library/hh780972.aspx)<br\>
-###MAN<br\>
+[Deploy a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479646.aspx)  
+[Create a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479639.aspx)  
+[How to Deploy Master Data Services Models Between Environments](http://www.sqlchick.com/entries/2015/3/16/how-to-deploy-master-data-services-models-between-environments)  
+[Video](https://technet.microsoft.com/en-us/library/hh780972.aspx)  
+### MAN  
 	C:\Program Files\Microsoft SQL Server\120\Master Data Services\Configuration>
 		MDSModelDeploy.exe
 	MDSModelDeploy <commands> [ <options> ]

@@ -1,3 +1,3 @@
 [Aegis Defender](http://www.aegisthegame.com/)  
-Stellaris
+Stellaris  
 Empires of the Undergrowth 

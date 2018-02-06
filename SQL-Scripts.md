@@ -430,3 +430,10 @@ Also works with numbers
 	SELECT d
 	FROM gen
 	option (maxrecursion 10000)
+
+# Create Unique Constraint with Nullable Columns
+Not ideal - use PK/AK when possible
+
+	CREATE UNIQUE NONCLUSTERED INDEX uidx_Manual_StatusGroup
+	ON Manual.StatusGroup(JhaBankid,Statuscode,ShadowStatus)
+	WHERE ShadowStatus IS NOT NULL;

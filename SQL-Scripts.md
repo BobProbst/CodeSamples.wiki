@@ -437,3 +437,13 @@ Not ideal - use PK/AK when possible
 	CREATE UNIQUE NONCLUSTERED INDEX uidx_Manual_StatusGroup
 	ON Manual.StatusGroup(JhaBankid,Statuscode,ShadowStatus)
 	WHERE ShadowStatus IS NOT NULL;
+
+# Search SQL Object Text
+	SELECT DISTINCT
+	       o.name AS Object_Name,
+	       o.type_desc
+	  FROM sys.sql_modules m
+	       INNER JOIN
+	       sys.objects o
+	         ON m.object_id = o.object_id
+	 WHERE m.definition Like '%text%';

@@ -447,3 +447,8 @@ Not ideal - use PK/AK when possible
 	       sys.objects o
 	         ON m.object_id = o.object_id
 	 WHERE m.definition Like '%text%';
+
+# FFB Performance Query
+	USE DBAUtility
+	GO
+	EXEC dbo.sp_WhoIsActive @get_plans = 1

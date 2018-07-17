@@ -6,6 +6,10 @@ http://www.jamesserra.com/archive/2012/09/master-data-services-versioning/
 
 http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach
 
+### Importing Data into MDS
+
+https://www.sqlchick.com/entries/2013/2/16/importing-data-into-master-data-services-2012-part-1.html
+
 ### MDSModelDeploy.exe
 [Deploy a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479646.aspx)  
 [Create a Model Deployment Package by Using MDSModelDeploy](https://msdn.microsoft.com/en-us/library/hh479639.aspx)  

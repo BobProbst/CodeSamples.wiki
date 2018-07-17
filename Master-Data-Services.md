@@ -55,7 +55,7 @@ http://www.slideshare.net/JeffProm/master-data-services-2016-huntington-beach
 
 	MDSModelDeploy help deploynew
 
-#Truncate all Members of an Entity
+# Truncate all Members of an Entity
 	DECLARE @entity VARCHAR(300) = 'Silverlake_to_Workday_Account_Mapping'
 	DECLARE @model VARCHAR(300) = 'Workday'
 

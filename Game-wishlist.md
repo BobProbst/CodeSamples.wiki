@@ -1,12 +1,21 @@
 [Aegis Defender](http://www.aegisthegame.com/)  
 Stellaris  
 Empires of the Undergrowth 
+
 From Indie dev:
+
 Caves of Qud
+
 Manifold Garden
+
 Hidden Folk
+
 Jettomero
+
 minit
+
 Pig Eat Ball
+
 Slug Slasher
+
 Stacks on Stacks on stacks

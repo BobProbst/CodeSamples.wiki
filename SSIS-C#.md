@@ -8,7 +8,7 @@
 * [Extract File Properties](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#extract-file-properties)
 * [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
 * [Log Messages to Output](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#log-messages-to-output)
-* [Access Sensitive Parameter Values](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23/_edit#access-sensitive-parameter-values)
+* [Access Sensitive Parameter Values](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23/#access-sensitive-parameter-values)
 
 ***
 

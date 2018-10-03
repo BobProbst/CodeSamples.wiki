@@ -8,6 +8,7 @@
 * [Extract File Properties](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#extract-file-properties)
 * [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
 * [Log Messages to Output](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#log-messages-to-output)
+* [Access Sensitive Parameter Values](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23/_edit#access-sensitive-parameter-values)
 
 ***
 
@@ -116,9 +117,26 @@ https://hernandezpaul.wordpress.com/2012/12/14/read-and-write-variables-in-a-scr
 
 ***
 # Log Messages to Output 
-Instead of MeaasageBox.Show)
+Instead of MessageBox.Show()
 
      bool fireAgain = true;
      Dts.Events.FireInformation(0, "Download File", "Start downloading " + Dts.Variables["NAICS_File_URL"].Value.ToString(), string.Empty, 0, ref fireAgain);
      .... More Code ....
      Dts.Events.FireError(0, "Download File", "Download failed: " + ex.Message, string.Empty, 0);
+
+***
+# Access Sensitive Parameter Values
+https://www.mattmasson.com/2012/01/retrieving-the-value-of-a-sensitive-parameter-in-a-script/
+
+    try
+    {
+    	string value = Dts.Variables["$Package::tabcmd_password"].GetSensitiveValue().ToString();
+    	MessageBox.Show("Password: " + value);    
+    
+    	Dts.TaskResult = (int)ScriptResults.Success;
+    }
+    catch (Exception e)
+    {
+    	Dts.Events.FireError(0, "Sensitive Data", "conversion failed: " + e.Message, string.Empty, 0);                
+    	Dts.TaskResult = (int)ScriptResults.Failure;
+    }

@@ -7,3 +7,5 @@
 
 *  Whan casting to a string use code page 1252 (DT_STR,len,1252)
 
+* [Ignore errors in a ForEach Loop](https://www.mssqltips.com/sqlservertip/3575/continue-a-foreach-loop-after-an-error-in-a-sql-server-integration-services-package/)
+

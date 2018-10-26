@@ -449,3 +449,10 @@ Not ideal - use PK/AK when possible
 	USE DBAUtility
 	GO
 	EXEC dbo.sp_WhoIsActive @get_plans = 1
+
+# Drop Query Plans & Refresh Stats
+    Declare @dbid int = db_ID() 
+    DBCC FLUSHPROCINDB (@dbId)
+    go
+    
+    exec sys.sp_updatestats

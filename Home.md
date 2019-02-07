@@ -2,7 +2,7 @@
 * [SSIS C#](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23)
 * [SQL Scripts](https://github.com/BobProbst/CodeSamples/wiki/SQL-Scripts)
 * [SQL AD Queries](https://github.com/BobProbst/CodeSamples/wiki/SQL-AD-Querying)
-* [Microsoft Formatting Types](https://msdn.microsoft.com/en-us/library/fbxft59x.aspx)
+* [Microsoft Formatting Types](https://docs.microsoft.com/en-us/dotnet/standard/base-types/formatting-types)
 * [Agent Jobs](https://github.com/BobProbst/CodeSamples/wiki/Agent-Jobs)
 * [Master Data Services](https://github.com/BobProbst/CodeSamples/wiki/Master-Data-Services)
 * [Miscellaneous](https://github.com/BobProbst/CodeSamples/wiki/Miscellaneous)

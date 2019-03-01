@@ -1,0 +1,1 @@
+[WorkGroup ERD](http://bicortex.com/bicortex/wp-content/post_content//2015/12/Tableau_Workgroup_DB_Sync_DB_ERD_v9point1.png)

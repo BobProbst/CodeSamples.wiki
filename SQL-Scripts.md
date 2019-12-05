@@ -478,7 +478,7 @@ Not ideal - use PK/AK when possible
     IF ( (8192 & @options) = 8192 ) PRINT 'NUMERIC_ROUNDABORT' 
     IF ( (16384 & @options) = 16384 ) PRINT 'XACT_ABORT'
 
-#Drop and Create All Indexes
+# Drop and Create All Indexes
 
 	SELECT A.[object_id],
 	   OBJECT_NAME(A.[object_id]) AS Table_Name,

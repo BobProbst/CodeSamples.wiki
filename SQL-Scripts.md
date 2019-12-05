@@ -479,6 +479,7 @@ Not ideal - use PK/AK when possible
     IF ( (16384 & @options) = 16384 ) PRINT 'XACT_ABORT'
 
 #Drop and Create All Indexes
+
 	SELECT A.[object_id],
 	   OBJECT_NAME(A.[object_id]) AS Table_Name,
 	   A.index_id,

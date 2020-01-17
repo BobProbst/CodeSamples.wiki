@@ -4,7 +4,7 @@ Empires of the Undergrowth
 
 From Indie dev:
 
-Caves of Qud
+Mages of Mystralia
 
 Manifold Garden
 

@@ -77,16 +77,36 @@ http://msdn.microsoft.com/en-us/library/ms175475.aspx
 
 # Query Table Definitions
 
-	SELECT SCHEMANAME = QUOTENAME (s.name),
-		tablename = QUOTENAME (t.name),
-		column_name = QUOTENAME (c.name),
-		type = y.name,
-	        precision = ISNULL(CAST(NULLIF(c.precision,0) AS INT), c.max_length),
-	        c.scale
+	SELECT 
+		   SCHEMANAME = QUOTENAME(s.name),
+		   tablename = QUOTENAME(t.name),
+		   column_name = QUOTENAME(c.name),
+		   type = y.name,
+		   precision = ISNULL(CAST(NULLIF(c.precision, 0) AS INT), c.max_length),
+		   c.scale,
+		   c.is_nullable,
+		   field_def =  QUOTENAME(c.name) +' '
+					+ CASE y.name
+						   WHEN 'varchar' THEN
+							   y.name + '(' + CAST(ISNULL(CAST(NULLIF(c.precision, 0) AS INT), c.max_length) AS VARCHAR)
+							   + ') ' + IIF(c.is_nullable = 1, 'NULL', 'NOT NULL')
+						   WHEN 'char' THEN
+							   y.name + '(' + CAST(ISNULL(CAST(NULLIF(c.precision, 0) AS INT), c.max_length) AS VARCHAR)
+							   + ') ' + IIF(c.is_nullable = 1, 'NULL', 'NOT NULL')
+						   WHEN 'decimal' THEN
+							   y.name + '(' + CAST(ISNULL(CAST(NULLIF(c.precision, 0) AS INT), c.max_length) AS VARCHAR) + ','
+							   + CAST(c.scale AS VARCHAR) + ') ' + IIF(c.is_nullable = 1, 'NULL', 'NOT NULL')
+						   WHEN 'numeric' THEN
+							   y.name + '(' + CAST(ISNULL(CAST(NULLIF(c.precision, 0) AS INT), c.max_length) AS VARCHAR) + ','
+							   + CAST(c.scale AS VARCHAR) + ') ' + IIF(c.is_nullable = 1, 'NULL', 'NOT NULL')
+						   ELSE
+							   y.name + IIF(c.is_nullable = 1, 'NULL', 'NOT NULL')
+					   END
 	FROM sys.tables t
-	INNER JOIN sys.schemas s ON (t.schema_id=s.schema_id)
-	INNER JOIN sys.columns c ON (c.object_id = t.object_id)
-	INNER JOIN sys.types y ON (c.system_type_id = y.system_type_id)
+		 INNER JOIN sys.schemas s ON (t.schema_id = s.schema_id)
+		 INNER JOIN sys.columns c ON (c.object_id = t.object_id)
+		 INNER JOIN sys.types y ON (c.system_type_id = y.system_type_id)
+	ORDER BY c.column_id
 
 # Query Table Size
 

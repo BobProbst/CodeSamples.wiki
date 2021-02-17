@@ -680,3 +680,35 @@ Not ideal - use PK/AK when possible
 	      AND dm_db_index_usage_stats.user_seeks = 0
 	      AND dm_db_index_usage_stats.user_scans = 0
 	ORDER BY dm_db_index_usage_stats.user_updates DESC;
+
+# Find Invalid Object References
+
+    DECLARE @objname VARCHAR(300)
+    
+    DECLARE cursor_name CURSOR FAST_FORWARD READ_ONLY FOR
+    	SELECT SCHEMA_NAME(schema_id)+'.'+QUOTENAME(name) AS obj
+    	FROM sys.objects
+    	WHERE type IN ('FN', 'IF', 'TF','V','P') 
+    
+    OPEN cursor_name
+    
+    FETCH NEXT FROM cursor_name INTO @objname
+    
+    WHILE @@FETCH_STATUS = 0
+    BEGIN	
+    	BEGIN TRY		
+    		EXEC sys.sp_refreshsqlmodule @objname	    
+    	
+    	END TRY
+    	BEGIN CATCH
+    		PRINT @objname
+    	    print ERROR_MESSAGE(); 
+    		PRINT '---------------------'
+    	
+    	END CATCH
+    
+        FETCH NEXT FROM cursor_name INTO @objname
+    END
+    
+    CLOSE cursor_name
+    DEALLOCATE cursor_name

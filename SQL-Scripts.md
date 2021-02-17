@@ -702,7 +702,7 @@ Not ideal - use PK/AK when possible
     	END TRY
     	BEGIN CATCH
     		PRINT @objname
-    	    print ERROR_MESSAGE(); 
+    		print ERROR_MESSAGE(); 
     		PRINT '---------------------'
     	
     	END CATCH

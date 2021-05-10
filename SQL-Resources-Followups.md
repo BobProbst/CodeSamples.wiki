@@ -13,4 +13,5 @@ https://www.brentozar.com/archive/2013/12/recompile-hints-and-execution-plan-cac
 
 ## TempDB Spills
 https://www.brentozar.com/archive/2017/04/tempdb-spill-mean-statistics-date/
+
 http://rusanu.com/2011/10/19/understanding-hash-sort-and-exchange-spill-events/

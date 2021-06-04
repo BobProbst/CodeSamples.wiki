@@ -1,3 +1,5 @@
+# Query All Loans
+
     SELECT c.CIFID,
            c.MasterCustomerID,
            ca.CustomerID,

@@ -712,3 +712,43 @@ Not ideal - use PK/AK when possible
     
     CLOSE cursor_name
     DEALLOCATE cursor_name
+
+#String_Split() with CROSS APPLY and PIVOT
+    SELECT pt.EffDt,
+           pt.message_source_name,
+           pt.execution_path,
+           pt.pre_message_time,
+           pt.post_message_time,
+           pt.elapsed_time_min,
+           pt.rows,
+           pt.[2],
+           pt.[3],
+           pt.[4],
+           pt.[5],
+           pt.[6],
+           pt.[7]
+    FROM
+    (
+        SELECT CAST(m.sys_insert_date AS DATE) AS EffDt,
+               m.message_source_name,
+    		   m.execution_path,
+               m.pre_message_time,
+               m.post_message_time,
+               m.elapsed_time_min,
+               m.rows,
+               x.value,
+               x.rn
+        FROM TSource.logging.SSIS_Package_Messages m
+             CROSS APPLY
+        (
+            SELECT ss.value,
+                   ROW_NUMBER () OVER (PARTITION BY m.execution_id ORDER BY m.execution_id) AS rn
+            FROM STRING_SPLIT(m.execution_path, '\') AS ss
+        ) AS x
+    ) AS logg
+    PIVOT
+    (
+        MAX(value)
+        FOR rn IN ([2], [3], [4], [5], [6], [7])
+    ) AS pt
+    go

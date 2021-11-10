@@ -713,7 +713,7 @@ Not ideal - use PK/AK when possible
     CLOSE cursor_name
     DEALLOCATE cursor_name
 
-#String_Split() with CROSS APPLY and PIVOT
+# String_Split() with CROSS APPLY and PIVOT
 
     SELECT pt.EffDt,
            pt.message_source_name,

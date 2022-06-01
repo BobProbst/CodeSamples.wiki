@@ -1,3 +1,13 @@
+## Review Logging
+
+    SELECT process,
+           description,
+           starttime,
+           DATEDIFF (MINUTE, LAG (starttime, 1, 0) OVER (ORDER BY id), starttime) AS duration
+    FROM Reports.testing.quicklog
+    WHERE sys_insert_date > '5/20/2022'
+    ORDER BY id;
+
 ## Query All Accounts
 
     ;WITH allLoans

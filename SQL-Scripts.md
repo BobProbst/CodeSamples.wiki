@@ -683,14 +683,6 @@ Not ideal - use PK/AK when possible
           AND dm_db_index_usage_stats.user_scans = 0
     ORDER BY Index_name DESC;
 
-WHERE indexes.is_primary_key = 0 --This line excludes primary key constarint
-      AND indexes.is_unique = 0 --This line excludes unique key constarint
-      AND dm_db_index_usage_stats.user_updates <> 0 -- This line excludes indexes SQL Server hasn’t done any work with
-      AND dm_db_index_usage_stats.user_lookups = 0
-      AND dm_db_index_usage_stats.user_seeks = 0
-      AND dm_db_index_usage_stats.user_scans = 0
-ORDER BY Index_name DESC;
-
 
 # Find Invalid Object References
 

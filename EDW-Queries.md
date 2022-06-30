@@ -8,6 +8,26 @@
     WHERE sys_insert_date > '5/20/2022'
     ORDER BY id;
 
+## Customer Profile Checklist
+    --views
+    [Common].[CustomerProfile]
+    [Common].[ProductCentricRolling36Months]
+    [Common].[vw_CustomerProfile_Brokerage]
+    [Common].[vw_CustomerProfile_Deposits]
+    [Common].[vw_CustomerProfile_Loans]
+    [Common].[vw_CustomerProfile_Wealth]
+    [Working].[vw_CustomerProfile_MasterCustomerAttributes]
+    
+    --procs
+    [Common].[usp_CustomerProfile_Brokerage]
+    [Common].[usp_CustomerProfile_Deposits]
+    [Common].[usp_CustomerProfile_Deposits_DateRange]
+    [Common].[usp_CustomerProfile_Loans]
+    [Common].[usp_CustomerProfile_Wealth]
+    [Common].[usp_CustomerProfile_Working]
+    [Common].[usp_CustomerProfile_InsertIncremental]
+    [Common].[usp_CustomerProfile_CalcUpdates]
+
 ## Query All Accounts
 
     ;WITH allLoans

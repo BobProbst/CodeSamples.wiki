@@ -16,6 +16,7 @@
     [Common].[vw_CustomerProfile_Deposits]
     [Common].[vw_CustomerProfile_Loans]
     [Common].[vw_CustomerProfile_Wealth]
+    [Working].[vw_CustomerProfile_CustomerAttributes]
     [Working].[vw_CustomerProfile_MasterCustomerAttributes]
     
     --procs

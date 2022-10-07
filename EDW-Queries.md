@@ -29,6 +29,33 @@
     [Common].[usp_CustomerProfile_InsertIncremental]
     [Common].[usp_CustomerProfile_CalcUpdates]
 
+##Loan Account Snapshot Checklist
+
+    TSource
+    --vw_LoadAccountSnapshotLoan
+    
+    FFBEDW
+    --vw_SelectSICCodes  --push this before TSource
+    --staging.Loan_AccountSnapshot
+    --Loan.AccountSnapshot
+    --CreditQualityAnalysis.AccountReportMonthEnd
+    --CreditQualityAnalysis.AccountReportCurrentDay
+    
+    --[dbo].[usp_LoadAccountSnapshotLoan]
+    --[staging].[usp_Hash_Loan_AccountSnapshot]
+    
+    --[dbo].[vw_LoadAccountReportMonthEnd]
+    --[dbo].[usp_LoadReportTable_AccountReportMonthEnd]
+    
+    
+    Reports
+    --CreditQualityAnalysis.AccountReportMonthEnd
+    --CreditQualityAnalysis.AccountReportCurrentDay
+    
+    SSIS
+    $/FFB_Source_Code/EDM/SSIS/EDW_Staging to EDW-Deposits CVC Branch
+
+
 ## Query All Accounts
 
     ;WITH allLoans

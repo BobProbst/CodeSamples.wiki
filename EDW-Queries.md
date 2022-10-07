@@ -29,7 +29,7 @@
     [Common].[usp_CustomerProfile_InsertIncremental]
     [Common].[usp_CustomerProfile_CalcUpdates]
 
-##Loan Account Snapshot Checklist
+## Loan Account Snapshot Checklist
 
     TSource
     --vw_LoadAccountSnapshotLoan

@@ -55,6 +55,28 @@
     SSIS
     $/FFB_Source_Code/EDM/SSIS/EDW_Staging to EDW-Deposits CVC Branch
 
+## Reset Tip Records from Snapshots
+    DROP TABLE IF EXISTS testing.Deposit_AccountSnapshot_deletes_20221017;
+    
+    SELECT *
+    INTO testing.Deposit_AccountSnapshot_deletes_20221017
+    FROM Deposit.AccountSnapshot
+    WHERE FromDate = '10/17/2022';
+    
+    DELETE FROM Deposit.AccountSnapshot
+    WHERE FromDate = '10/17/2022' --861,898
+    
+    ;WITH maxAcct
+    AS (SELECT AccountID,
+               MAX (FromDate) AS maxFromDate
+        FROM Deposit.AccountSnapshot
+        GROUP BY AccountID)
+    UPDATE Deposit.AccountSnapshot
+    SET IsLatest = 1
+    FROM Deposit.AccountSnapshot s
+         INNER JOIN maxAcct m
+             ON m.AccountID = s.AccountID
+                AND m.maxFromDate = s.FromDate;
 
 ## Query All Accounts
 

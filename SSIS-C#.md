@@ -9,7 +9,7 @@
 * [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
 * [Log Messages to Output](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#log-messages-to-output)
 * [Access Sensitive Parameter Values](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23/#access-sensitive-parameter-values)
-* Enforce File Retention Policy()
+* [Enforce File Retention Policy](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#enforce-file-retention-policy)
 
 ***
 

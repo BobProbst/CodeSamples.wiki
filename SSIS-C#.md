@@ -9,6 +9,7 @@
 * [Data Flow Script Component Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#data-flow-script-component-variables)
 * [Log Messages to Output](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#log-messages-to-output)
 * [Access Sensitive Parameter Values](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23/#access-sensitive-parameter-values)
+* Enforce File Retention Policy()
 
 ***
 
@@ -140,3 +141,42 @@ https://www.mattmasson.com/2012/01/retrieving-the-value-of-a-sensitive-parameter
     	Dts.Events.FireError(0, "Sensitive Data", "conversion failed: " + e.Message, string.Empty, 0);                
     	Dts.TaskResult = (int)ScriptResults.Failure;
     }
+
+# Enforce File Retention Policy
+            bool fireAgain = true;
+            try
+            {                
+                Dts.Events.FireInformation(0, "Evaluate File for Retention", Dts.Variables["User::RetentionFilePath"].Value.ToString(), string.Empty, 0, ref fireAgain);
+                                                                                 
+                string filePath = Dts.Variables["User::RetentionFilePath"].Value.ToString(); // Replace with the actual file path
+                Int32 RetentionDays = Convert.ToInt32(Dts.Variables["$Project::ArchiveFileRetentionInDays"].Value);                
+
+                if (File.Exists(filePath))
+                {
+                    DateTime fileLastModifiedDate = File.GetLastWriteTime(filePath);
+                    DateTime XDaysAgo = DateTime.Now.AddDays(RetentionDays * -1);
+
+                    if (fileLastModifiedDate < XDaysAgo)
+                    {
+                        // The file is older than 6 months; you can delete it
+                        try
+                        {
+                            File.Delete(filePath);
+                            Dts.Events.FireInformation(0, "Current File", "Deleted", string.Empty, 0, ref fireAgain);
+                        }
+                        catch (Exception ex)
+                        {
+                            Dts.Events.FireInformation(0, "Error Deleting File", ex.Message, string.Empty, 0, ref fireAgain);
+                            throw ex;
+
+                        }
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Dts.Events.FireInformation(0, "Error ", ex.Message, string.Empty, 0, ref fireAgain);
+                throw ex;
+            
+            }       

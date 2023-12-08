@@ -166,7 +166,7 @@ https://www.mattmasson.com/2012/01/retrieving-the-value-of-a-sensitive-parameter
                         }
                         catch (Exception ex)
                         {
-                            Dts.Events.FireInformation(0, "Error Deleting File", ex.Message, string.Empty, 0, ref fireAgain);
+                            Dts.Events.FireError(0, "Error Deleting File", ex.Message, string.Empty, 0, ref fireAgain);
                             throw;
 
                         }
@@ -176,7 +176,7 @@ https://www.mattmasson.com/2012/01/retrieving-the-value-of-a-sensitive-parameter
             }
             catch (Exception ex)
             {
-                Dts.Events.FireInformation(0, "Error ", ex.Message, string.Empty, 0, ref fireAgain);
+                Dts.Events.FireError(0, "Error ", ex.Message, string.Empty, 0, ref fireAgain);
                 throw;
             
             }       

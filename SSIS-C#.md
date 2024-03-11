@@ -180,3 +180,52 @@ https://www.mattmasson.com/2012/01/retrieving-the-value-of-a-sensitive-parameter
                 throw;
             
             }       
+
+# Wait Function
+
+    public void wait(int milliseconds)
+    {
+        var timer1 = new System.Windows.Forms.Timer();
+        if (milliseconds == 0 || milliseconds < 0) return;
+    
+        // Console.WriteLine("start wait timer");
+        timer1.Interval = milliseconds;
+        timer1.Enabled = true;
+        timer1.Start();
+    
+        timer1.Tick += (s, e) =>
+        {
+            timer1.Enabled = false;
+            timer1.Stop();
+            // Console.WriteLine("stop wait timer");
+        };
+    
+        while (timer1.Enabled)
+        {
+            System.Windows.Forms.Application.DoEvents();
+        }
+    }
+    /// <summary>
+    /// This method is called when this script task executes in the control flow.
+    /// Before returning from this method, set the value of Dts.TaskResult to indicate success or failure.
+    /// To open Help, press F1.
+    /// </summary>
+    public void Main()
+    {
+        Random r = new Random();
+        bool fireAgain = true;
+        int MinuteParam = Convert.ToInt32(Dts.Variables["$Package::minuteparam"].Value.ToString());
+    
+        Dts.Events.FireInformation(0, "Timing", "MinuteParam" + MinuteParam.ToString(), string.Empty, 0, ref fireAgain);
+    
+        for (int i = 0; i < MinuteParam*60; i++)
+        {                
+            Dts.Events.FireInformation(0, "Timing", "Start downloading " + i.ToString(), string.Empty, 0, ref fireAgain);
+            
+            int rInt = r.Next(900, 1100);
+            wait(rInt);
+    
+        }
+    
+        Dts.TaskResult = (int)ScriptResults.Success;
+    }

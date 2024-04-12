@@ -1,4 +1,5 @@
 # Contents:
+* [Try/Catch Block](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
 * [DTS Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
 * [Message Box](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#messagebox)
 * [Variable Assignment](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#variable-assignment)
@@ -13,6 +14,19 @@
 * [Wait Function](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#wait-function)
 
 ***
+
+# Try/Catch Block
+
+    try
+    {
+    	//Some Code
+    
+    }
+    catch (Exception ex)
+    {
+    	Dts.Events.FireError(0, "Error ", ex.Message, string.Empty, 0);
+    	throw;
+    }
 
 # Variable Assignment
 

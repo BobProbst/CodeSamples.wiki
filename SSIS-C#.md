@@ -1,5 +1,5 @@
 # Contents:
-* [Try/Catch Block](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
+* [Try/Catch Block](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#trycatch-block)
 * [DTS Variables](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#dts-variables)
 * [Message Box](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#messagebox)
 * [Variable Assignment](https://github.com/BobProbst/CodeSamples/wiki/SSIS-C%23#variable-assignment)

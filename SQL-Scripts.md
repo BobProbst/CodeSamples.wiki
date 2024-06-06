@@ -960,3 +960,49 @@ Not ideal - use PK/AK when possible
         FOR rn IN ([2], [3], [4], [5], [6], [7])
     ) AS pt
     go
+
+# Another Take on Federal Holidays
+    ;WITH yrs AS (
+    	SELECT CAST(YEAR(GETDATE()) AS VARCHAR) AS y
+    	UNION
+    	SELECT CAST(YEAR(GETDATE()) - 1 AS VARCHAR)
+    )
+    
+    ,RefDate AS (
+    	SELECT 1 AS mnth,'1/1/' AS datestub 
+    	UNION
+    	SELECT 2 AS mnth,'2/1/' AS datestub
+    	UNION
+    	SELECT 5 AS mnth,'5/31/' AS datestub
+    	UNION
+    	SELECT 6 AS mnth,'6/19/' AS datestub
+    	UNION
+    	SELECT 7 AS mnth,'7/4/' AS datestub
+    	UNION
+    	SELECT 9 AS mnth,'9/1/' AS datestub
+    	UNION
+    	SELECT 10 AS mnth,'10/1/' AS datestub
+    	UNION
+    	SELECT 11 AS mnth,'11/1/' AS datestub
+    	UNION
+    	SELECT 12 AS mnth,'12/25/' AS datestub
+    					)
+    ,dts AS (
+    	SELECT RefDate.mnth,
+    			CAST(RefDate.datestub + yrs.y AS DATE) AS RefDt,
+    			DATEPART(dw, CAST(RefDate.datestub + yrs.y AS DATE)) AS RefDtDOW
+    	FROM RefDate
+    		CROSS JOIN yrs
+    )
+    
+    SELECT DATEADD(DAY, CASE RefDtDOW WHEN 1 THEN 1 ELSE 0 END, RefDt) AS HolidayDate, 'New Year''s Day' AS Holiday FROM dts WHERE mnth = 1 union
+    SELECT DATEADD(DAY, (9-RefDtDOW)+CASE WHEN RefDtDOW IN (1,2) THEN 7 ELSE 14 END  ,RefDt), 'MLK Day' AS Holiday FROM dts  WHERE mnth = 1 UNION   --Martin Luther King, Jr. Day  3rd Monday in January
+    SELECT DATEADD(DAY, (9-RefDtDOW)+CASE WHEN RefDtDOW IN (1,2) THEN 7 ELSE 14 END  ,RefDt), 'Presidents'' Day' AS Holiday FROM dts  WHERE mnth = 2 UNION  --Presidents' Day  3rd Monday in February
+    SELECT DATEADD(DAY, CASE WHEN RefDtDOW = 1 THEN -6 ELSE 2-RefDtDOW END,RefDt), 'Memorial Day' AS Holiday FROM dts  WHERE mnth = 5 UNION --Memorial Day  Last Monday in May
+    SELECT DATEADD(DAY, CASE RefDtDOW WHEN 1 THEN 1 WHEN 7 THEN -1 ELSE 0 END,RefDt), 'Juneteenth' AS Holiday FROM dts  WHERE mnth = 6 AND YEAR(RefDt) >= 2022 UNION  --Juneteenth  6/19 - if Saturday then Friday, if Sunday then Monday
+    SELECT DATEADD(DAY, CASE RefDtDOW WHEN 1 THEN 1 ELSE 0 END, RefDt), 'Independence Day' AS Holiday FROM dts  WHERE mnth = 7 UNION --Independence Day  7/4/yyyy (if sunday then monday)
+    SELECT DATEADD(DAY, (9-RefDtDOW)+CASE WHEN RefDtDOW IN (1,2) THEN -7 ELSE 0 END  ,RefDt), 'Labor Day' AS Holiday FROM dts  WHERE mnth = 9 UNION  --Labor Day  1st Monday in Sept
+    SELECT DATEADD(DAY, (9-RefDtDOW)+CASE WHEN RefDtDOW IN (1,2) THEN 0 ELSE 7 END, RefDt), 'Columbus Day' AS Holiday FROM dts  WHERE mnth = 10 UNION   --Columbus Day 2nd Monday in Oct
+    SELECT DATEADD(DAY, CASE DATEPART(dw,DATEADD(d,10,RefDt)) WHEN 1 THEN 1 ELSE 0 END, DATEADD(d,10,RefDt)), 'Veterans'' Day' AS Holiday FROM dts  WHERE mnth = 11 UNION   --Veterans' Day  11/11 (if sunday then monday)
+    SELECT DATEADD(DAY, (5-RefDtDOW) + CASE WHEN RefDtDOW <=5 THEN 21 ELSE 28 END, RefDt), 'Thanksgiving Day' AS Holiday FROM dts  WHERE mnth = 11 UNION    --Thanksgiving Day  4th Thursday in November
+    SELECT DATEADD(DAY, CASE RefDtDOW WHEN 1 THEN 1 ELSE 0 END, RefDt), 'Christmas Day' AS Holiday FROM dts  WHERE mnth = 12;  --Christmas Day  12/25  (if sunday then monday)

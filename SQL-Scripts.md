@@ -1006,3 +1006,15 @@ Not ideal - use PK/AK when possible
     SELECT DATEADD(DAY, CASE DATEPART(dw,DATEADD(d,10,RefDt)) WHEN 1 THEN 1 ELSE 0 END, DATEADD(d,10,RefDt)), 'Veterans'' Day' AS Holiday FROM dts  WHERE mnth = 11 UNION   --Veterans' Day  11/11 (if sunday then monday)
     SELECT DATEADD(DAY, (5-RefDtDOW) + CASE WHEN RefDtDOW <=5 THEN 21 ELSE 28 END, RefDt), 'Thanksgiving Day' AS Holiday FROM dts  WHERE mnth = 11 UNION    --Thanksgiving Day  4th Thursday in November
     SELECT DATEADD(DAY, CASE RefDtDOW WHEN 1 THEN 1 ELSE 0 END, RefDt), 'Christmas Day' AS Holiday FROM dts  WHERE mnth = 12;  --Christmas Day  12/25  (if sunday then monday)
+
+
+# Create Datatype Definitions for a Table
+
+    SELECT 'cast(null as ' + TYPE_NAME(system_type_id)
+           + IIF(TYPE_NAME(system_type_id) = 'varchar',
+                 '(' + CAST(max_length AS VARCHAR) + ')',
+                 IIF(TYPE_NAME(system_type_id) = 'numeric',
+                     '(' + CAST(precision AS VARCHAR) + ',' + CAST(scale AS VARCHAR) + ')',
+                     '')) + ') as ' + QUOTENAME(name) + ','
+    FROM sys.columns
+    WHERE OBJECT_NAME(object_id) = 'Notes';

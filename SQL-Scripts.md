@@ -704,6 +704,69 @@ Not ideal - use PK/AK when possible
     IF ( (8192 & @options) = 8192 ) PRINT 'NUMERIC_ROUNDABORT' 
     IF ( (16384 & @options) = 16384 ) PRINT 'XACT_ABORT'
 
+# List All Indexes for a Table
+	DECLARE @SchemaName sysname = 'Customer';
+	DECLARE @TableName sysname = 'CustomerSnapshot';
+
+	SELECT s.name AS SchemaName,
+		   t.name AS TableName,
+		   i.name AS IndexName,
+		   i.index_id,
+		   i.type_desc AS IndexType,
+		   i.is_unique,
+		   i.is_primary_key,
+		   i.is_unique_constraint,
+		   i.has_filter,
+		   i.filter_definition,
+		   KeyColumns = STUFF(
+								 (
+									 SELECT ', ' + c.name + CASE
+																WHEN ic.is_descending_key = 1 THEN
+																	' DESC'
+																ELSE
+																	' ASC'
+															END
+									 FROM sys.index_columns ic
+										 INNER JOIN sys.columns c
+											 ON c.object_id = ic.object_id
+												AND c.column_id = ic.column_id
+									 WHERE ic.object_id = i.object_id
+										   AND ic.index_id = i.index_id
+										   AND ic.is_included_column = 0
+									 ORDER BY ic.key_ordinal
+									 FOR XML PATH(''), TYPE
+								 ).value('.', 'nvarchar(max)'),
+								 1,
+								 2,
+								 ''
+							 ),
+		   IncludedColumns = STUFF(
+									  (
+										  SELECT ', ' + c.name
+										  FROM sys.index_columns ic
+											  INNER JOIN sys.columns c
+												  ON c.object_id = ic.object_id
+													 AND c.column_id = ic.column_id
+										  WHERE ic.object_id = i.object_id
+												AND ic.index_id = i.index_id
+												AND ic.is_included_column = 1
+										  ORDER BY ic.index_column_id
+										  FOR XML PATH(''), TYPE
+									  ).value('.', 'nvarchar(max)'),
+									  1,
+									  2,
+									  ''
+								  )
+	FROM sys.indexes i
+		INNER JOIN sys.tables t
+			ON t.object_id = i.object_id
+		INNER JOIN sys.schemas s
+			ON s.schema_id = t.schema_id
+	WHERE s.name = @SchemaName
+		  AND t.name = @TableName
+		  AND i.index_id > 0
+	ORDER BY i.index_id;
+
 # Drop and Create All Indexes
 
 	SELECT A.[object_id],
